@@ -37,7 +37,9 @@
         <tr>
             <td>
                 <c:if test="${item.quantity <= 0}">Back ordered.</c:if>
-                <c:if test="${item.quantity > 0}">${item.quantity} in stock.</c:if>
+                <c:if test="${item.quantity > 0}">${item.quantity} in stock.
+                    <c:if test="${item.lowStock}"><span class="LowStockWarning">Only ${item.quantity} left - order soon!</span></c:if>
+                </c:if>
             </td>
         </tr>
         <tr>
