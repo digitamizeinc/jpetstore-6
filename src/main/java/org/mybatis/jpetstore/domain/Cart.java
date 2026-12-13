@@ -31,6 +31,9 @@ public class Cart implements Serializable {
   /** The serial version uid. */
   private static final long serialVersionUID = 8329559983943337176L;
 
+  /** The sub total amount required to qualify for free shipping. */
+  public static final BigDecimal FREE_SHIPPING_THRESHOLD = new BigDecimal("100.00");
+
   /** The item map. */
   private final Map<String, CartItem> itemMap = new ConcurrentHashMap<>();
 
@@ -157,6 +160,25 @@ public class Cart implements Serializable {
     return itemList.stream()
         .map(cartItem -> cartItem.getItem().getListPrice().multiply(new BigDecimal(cartItem.getQuantity())))
         .reduce(BigDecimal.ZERO, BigDecimal::add);
+  }
+
+  /**
+   * Checks if the cart's sub total already qualifies for free shipping.
+   *
+   * @return true, if the sub total is greater than or equal to the free shipping threshold
+   */
+  public boolean isEligibleForFreeShipping() {
+    return getSubTotal().compareTo(FREE_SHIPPING_THRESHOLD) >= 0;
+  }
+
+  /**
+   * Gets the amount still needed to reach the free shipping threshold.
+   *
+   * @return the amount to free shipping, or zero if already eligible
+   */
+  public BigDecimal getAmountToFreeShipping() {
+    BigDecimal remaining = FREE_SHIPPING_THRESHOLD.subtract(getSubTotal());
+    return remaining.max(BigDecimal.ZERO);
   }
 
 }
