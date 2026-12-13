@@ -318,3 +318,9 @@ body>#Banner {
   background-color:#ccc;
   text-align:left;
 }
+
+.LowStockWarning {
+  color: #cc0000;
+  font-weight: bold;
+  margin-left: .5ex;
+}

@@ -26,6 +26,9 @@ public class Item implements Serializable {
   /** The serial version uid. */
   private static final long serialVersionUID = -2159121673445254631L;
 
+  /** The threshold below which the remaining quantity is considered low stock. */
+  public static final int LOW_STOCK_THRESHOLD = 5;
+
   /** The item id. */
   private String itemId;
   /** The list price. */
@@ -87,6 +90,15 @@ public class Item implements Serializable {
    */
   public void setQuantity(int quantity) {
     this.quantity = quantity;
+  }
+
+  /**
+   * Checks if the remaining quantity is low stock, i.e. greater than zero but fewer than {@link #LOW_STOCK_THRESHOLD}.
+   *
+   * @return true, if only a few units remain in stock
+   */
+  public boolean isLowStock() {
+    return quantity > 0 && quantity < LOW_STOCK_THRESHOLD;
   }
 
   /**
