@@ -150,4 +150,68 @@ class CatalogControllerTest {
     assertThat(model.asMap().get("item")).isSameAs(item);
     assertThat(model.asMap().get("product")).isSameAs(product);
   }
+
+  /**
+   * View item with zero quantity is not reported as low stock.
+   */
+  @Test
+  void viewItemWithZeroQuantityIsNotLowStock() {
+    Model model = new ExtendedModelMap();
+    Item item = new Item();
+    item.setItemId("EST-1");
+    item.setQuantity(0);
+    when(catalogService.getItem("EST-1")).thenReturn(item);
+
+    catalogController.viewItem("EST-1", model);
+
+    assertThat(model.asMap().get("lowStock")).isEqualTo(false);
+  }
+
+  /**
+   * View item with quantity below threshold is low stock.
+   */
+  @Test
+  void viewItemWithQuantityBelowThresholdIsLowStock() {
+    Model model = new ExtendedModelMap();
+    Item item = new Item();
+    item.setItemId("EST-1");
+    item.setQuantity(4);
+    when(catalogService.getItem("EST-1")).thenReturn(item);
+
+    catalogController.viewItem("EST-1", model);
+
+    assertThat(model.asMap().get("lowStock")).isEqualTo(true);
+  }
+
+  /**
+   * View item with quantity at threshold is not low stock.
+   */
+  @Test
+  void viewItemWithQuantityAtThresholdIsNotLowStock() {
+    Model model = new ExtendedModelMap();
+    Item item = new Item();
+    item.setItemId("EST-1");
+    item.setQuantity(5);
+    when(catalogService.getItem("EST-1")).thenReturn(item);
+
+    catalogController.viewItem("EST-1", model);
+
+    assertThat(model.asMap().get("lowStock")).isEqualTo(false);
+  }
+
+  /**
+   * View item with plentiful quantity is not low stock.
+   */
+  @Test
+  void viewItemWithPlentifulQuantityIsNotLowStock() {
+    Model model = new ExtendedModelMap();
+    Item item = new Item();
+    item.setItemId("EST-1");
+    item.setQuantity(100);
+    when(catalogService.getItem("EST-1")).thenReturn(item);
+
+    catalogController.viewItem("EST-1", model);
+
+    assertThat(model.asMap().get("lowStock")).isEqualTo(false);
+  }
 }

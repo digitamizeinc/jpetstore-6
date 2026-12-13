@@ -318,3 +318,8 @@ body>#Banner {
   background-color:#ccc;
   text-align:left;
 }
+
+.LowStock {
+  color: #a60000;
+  font-weight: bold;
+}

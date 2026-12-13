@@ -38,6 +38,9 @@ public class CatalogController {
   /** The error view. */
   private static final String ERROR_VIEW = "common/Error";
 
+  /** The low stock threshold: quantities strictly below this value are considered low stock. */
+  private static final int LOW_STOCK_THRESHOLD = 5;
+
   /** The catalog service. */
   @Autowired
   private CatalogService catalogService;
@@ -110,6 +113,8 @@ public class CatalogController {
     Product product = item.getProduct();
     model.addAttribute("item", item);
     model.addAttribute("product", product);
+    model.addAttribute("lowStockThreshold", LOW_STOCK_THRESHOLD);
+    model.addAttribute("lowStock", item.getQuantity() > 0 && item.getQuantity() < LOW_STOCK_THRESHOLD);
     return "catalog/Item";
   }
 
