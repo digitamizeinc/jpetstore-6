@@ -142,6 +142,7 @@ class CatalogControllerTest {
     Item item = new Item();
     item.setItemId("EST-1");
     item.setProduct(product);
+    item.setQuantity(3);
     when(catalogService.getItem("EST-1")).thenReturn(item);
 
     String view = catalogController.viewItem("EST-1", model);
@@ -149,5 +150,6 @@ class CatalogControllerTest {
     assertThat(view).isEqualTo("catalog/Item");
     assertThat(model.asMap().get("item")).isSameAs(item);
     assertThat(model.asMap().get("product")).isSameAs(product);
+    assertThat(((Item) model.asMap().get("item")).isLowStock()).isTrue();
   }
 }

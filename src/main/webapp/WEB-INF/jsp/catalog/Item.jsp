@@ -40,6 +40,11 @@
                 <c:if test="${item.quantity > 0}">${item.quantity} in stock.</c:if>
             </td>
         </tr>
+        <c:if test="${item.lowStock}">
+        <tr>
+            <td class="LowStockWarning">Only ${item.quantity} left!</td>
+        </tr>
+        </c:if>
         <tr>
             <td><fmt:formatNumber value="${item.listPrice}" pattern="$#,##0.00" /></td>
         </tr>

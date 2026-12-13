@@ -298,6 +298,11 @@ body>#Banner {
   margin-right:auto;
 }
 
+.LowStockWarning {
+  color: #a60000;
+  font-weight: bold;
+}
+
 #BackLink{
   padding: 1ex;
   float: right;
