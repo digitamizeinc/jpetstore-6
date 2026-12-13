@@ -62,6 +62,20 @@
                     </td>
                     <td>&nbsp;</td>
                 </tr>
+                <c:if test="${cart.numberOfItems > 0}">
+                    <tr>
+                        <td colspan="8">
+                            <c:choose>
+                                <c:when test="${cart.eligibleForFreeShipping}">
+                                    <span id="FreeShippingMessage" class="FreeShippingQualified">Congratulations! Your order qualifies for free shipping.</span>
+                                </c:when>
+                                <c:otherwise>
+                                    <span id="FreeShippingMessage" class="FreeShippingProgress">Spend $<fmt:formatNumber value="${cart.amountToFreeShipping}" pattern="#,##0.00" /> more to qualify for free shipping.</span>
+                                </c:otherwise>
+                            </c:choose>
+                        </td>
+                    </tr>
+                </c:if>
             </table>
 
         </form>

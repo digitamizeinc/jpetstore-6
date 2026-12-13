@@ -211,4 +211,74 @@ class CartTest {
     assertThat(subTotal).isEqualTo(new BigDecimal("28.61"));
   }
 
+  /**
+   * Free shipping when cart is empty.
+   */
+  @Test
+  void freeShippingWhenCartIsEmpty() {
+    // given
+    Cart cart = new Cart();
+
+    // then
+    assertThat(cart.isEligibleForFreeShipping()).isFalse();
+    assertThat(cart.getAmountToFreeShipping()).isEqualTo(new BigDecimal("100.00"));
+  }
+
+  /**
+   * Free shipping when sub total is below threshold.
+   */
+  @Test
+  void freeShippingWhenSubTotalIsBelowThreshold() {
+    // given
+    Cart cart = new Cart();
+    Item item = new Item();
+    item.setItemId("I01");
+    item.setListPrice(new BigDecimal("30.00"));
+    cart.addItem(item, true);
+    cart.setQuantityByItemId("I01", 2);
+
+    // then
+    assertThat(cart.getSubTotal()).isEqualTo(new BigDecimal("60.00"));
+    assertThat(cart.isEligibleForFreeShipping()).isFalse();
+    assertThat(cart.getAmountToFreeShipping()).isEqualTo(new BigDecimal("40.00"));
+  }
+
+  /**
+   * Free shipping when sub total is exactly at threshold.
+   */
+  @Test
+  void freeShippingWhenSubTotalIsExactlyAtThreshold() {
+    // given
+    Cart cart = new Cart();
+    Item item = new Item();
+    item.setItemId("I01");
+    item.setListPrice(new BigDecimal("50.00"));
+    cart.addItem(item, true);
+    cart.setQuantityByItemId("I01", 2);
+
+    // then
+    assertThat(cart.getSubTotal()).isEqualTo(new BigDecimal("100.00"));
+    assertThat(cart.isEligibleForFreeShipping()).isTrue();
+    assertThat(cart.getAmountToFreeShipping()).isEqualByComparingTo(BigDecimal.ZERO);
+  }
+
+  /**
+   * Free shipping when sub total is above threshold.
+   */
+  @Test
+  void freeShippingWhenSubTotalIsAboveThreshold() {
+    // given
+    Cart cart = new Cart();
+    Item item = new Item();
+    item.setItemId("I01");
+    item.setListPrice(new BigDecimal("75.00"));
+    cart.addItem(item, true);
+    cart.setQuantityByItemId("I01", 2);
+
+    // then
+    assertThat(cart.getSubTotal()).isEqualTo(new BigDecimal("150.00"));
+    assertThat(cart.isEligibleForFreeShipping()).isTrue();
+    assertThat(cart.getAmountToFreeShipping()).isEqualByComparingTo(BigDecimal.ZERO);
+  }
+
 }

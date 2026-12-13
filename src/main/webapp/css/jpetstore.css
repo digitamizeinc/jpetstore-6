@@ -318,3 +318,13 @@ body>#Banner {
   background-color:#ccc;
   text-align:left;
 }
+
+.FreeShippingQualified {
+  color: #005e21;
+  font-weight: bold;
+}
+
+.FreeShippingProgress {
+  color: #333;
+  font-style: italic;
+}
